@@ -175,10 +175,13 @@ function render() {
   $("placarHoje").innerHTML = `<span class="up">${ac}</span> × <span class="dn">${er}</span>`;
   $("placarSub").textContent = fech.length ? `hoje: ${hA} × ${hE} · ${h.filter(x => x.st === "aberto").length} em aberto` : "aguardando o primeiro sinal fechar";
   $("assert").textContent = fech.length ? pct(ac / fech.length, false) : "—";
-  $("pnl").textContent = fech.length ? pct(soma) : "—"; $("pnl").className = "v " + (soma >= 0 ? "up" : "dn");
+  const abertosL = h.filter(x => x.st === "aberto"), flut = abertosL.reduce((s, x) => { const d = dados[x.s]; if (!d || !d.preco || !x.entrada) return s; return s + (x.dir === "baixa" ? 1 - d.preco / x.entrada : d.preco / x.entrada - 1); }, 0);
+  $("pnl").textContent = pct(soma); $("pnl").className = "v " + (soma > 0 ? "up" : soma < 0 ? "dn" : "");
+  $("pnlSub").textContent = `fechados ${fech.length} · em aberto ${abertosL.length ? pct(flut) : "—"}`;
   $("abertos").textContent = h.filter(x => x.st === "aberto").length;
   $("rAc").textContent = ac; $("rEr").textContent = er; $("rAs").textContent = fech.length ? pct(ac / fech.length, false) : "—";
-  $("rPnl").textContent = fech.length ? pct(soma) : "—"; $("rPnl").className = "v " + (soma >= 0 ? "up" : "dn");
+  $("rPnl").textContent = pct(soma); $("rPnl").className = "v " + (soma > 0 ? "up" : soma < 0 ? "dn" : "");
+  $("rPnlSub").textContent = `em aberto agora: ${abertosL.length ? pct(flut) : "—"}`;
   $("limpar").hidden = modo === "servidor";
   $("histNota").textContent = modo === "servidor" ? "O placar é o mesmo para todos os clientes e fica registrado no servidor. Cada sinal fecha quando toca o alvo (acerto) ou o stop (erro). Perdas aparecem sempre."
     : "Nesta versão sem servidor, o histórico fica neste aparelho. Cada sinal fecha quando toca o alvo (acerto) ou o stop (erro).";
