@@ -1,0 +1,14 @@
+{
+  "name": "sinal-de-ouro",
+  "version": "1.1.0-teste",
+  "private": true,
+  "description": "Sinal de Ouro: sinais de ouro e criptos com alvo e stop",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "DADOS=demo LIBERAR_TODOS=1 node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

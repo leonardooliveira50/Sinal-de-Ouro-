@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: sinal-de-ouro
+    runtime: node
+    plan: free            # para testes contínuos: troque por "starter" e ative o disco abaixo
+    buildCommand: "echo sem dependencias"
+    startCommand: "node server.js"
+    healthCheckPath: /api/saude
+    envVars:
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: APP_SECRET
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false
+      - key: PAGAMENTO_MODO
+        value: simulado
+      - key: LIBERAR_TODOS
+        value: "1"
+      - key: DADOS
+        value: real
+      - key: ROBO_MAX_USDT
+        value: "50"
+      - key: ROBO_MAX_OPERACOES_DIA
+        value: "5"
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+    # Plano starter com disco (dados não se perdem ao reiniciar):
+    # disk:
+    #   name: dados
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1
