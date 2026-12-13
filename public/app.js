@@ -171,7 +171,9 @@ function render() {
   $("funding").textContent = funding == null ? "—" : pct(funding);
   const h = historico(), fech = h.filter(x => x.st !== "aberto"), hoje = new Date().setHours(0, 0, 0, 0);
   const fh = fech.filter(x => x.fim >= hoje), ac = fech.filter(x => x.st === "alvo").length, er = fech.length - ac, soma = fech.reduce((s, x) => s + x.res, 0);
-  $("placarHoje").innerHTML = `<span class="up">${fh.filter(x => x.st === "alvo").length}</span> × <span class="dn">${fh.filter(x => x.st === "stop").length}</span>`;
+  const hA = fh.filter(x => x.st === "alvo").length, hE = fh.filter(x => x.st === "stop").length;
+  $("placarHoje").innerHTML = `<span class="up">${ac}</span> × <span class="dn">${er}</span>`;
+  $("placarSub").textContent = fech.length ? `hoje: ${hA} × ${hE} · ${h.filter(x => x.st === "aberto").length} em aberto` : "aguardando o primeiro sinal fechar";
   $("assert").textContent = fech.length ? pct(ac / fech.length, false) : "—";
   $("pnl").textContent = fech.length ? pct(soma) : "—"; $("pnl").className = "v " + (soma >= 0 ? "up" : "dn");
   $("abertos").textContent = h.filter(x => x.st === "aberto").length;

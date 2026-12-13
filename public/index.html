@@ -65,6 +65,13 @@ main{padding:14px 16px;flex:1}
 .coin .p{font-size:17px;font-weight:400;white-space:nowrap;margin-top:6px}
 .coin .ts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;font-size:12px;color:var(--mute)}
 .coin .ts span b{display:block;color:var(--ink);font-weight:400;font-size:13px;white-space:nowrap}
+.grid2>div{display:flex;min-width:0}
+.grid2>div>.coin{height:100%}
+.coin{display:flex;flex-direction:column}
+.coin .ts{margin-top:auto;padding-top:8px}
+.coin>.row>div{min-width:0}
+.coin>.row b,.coin>.row .small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coin .p{font-size:clamp(15px,4.4vw,17px);overflow:hidden;text-overflow:ellipsis}
 .logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;flex:none}
 .tag{font-size:11px;border-radius:999px;padding:3px 8px;white-space:nowrap;font-weight:500}
 .tag.up{background:var(--upbg)}.tag.dn{background:var(--dnbg)}.tag.ne{background:var(--line);color:var(--mute)}
@@ -179,7 +186,7 @@ label.f{display:grid;gap:6px;font-size:14px;color:var(--mute);margin-bottom:10px
    <button class="card howto" id="tourAbrir"><span class="play" aria-hidden="true">▶</span><span><b style="font-weight:500">Como usar o app</b><span class="small mute" style="display:block">Vídeo de 1 minuto · passo a passo</span></span></button>
    <div class="card lock" data-lock hidden><b>Sinais bloqueados</b><p class="mute small" style="margin:4px 0 10px">Libere o acesso definitivo por R$ 49,90 via Pix para ver entrada, alvo e stop de todas as moedas.</p><button class="btn" data-go="conta">Liberar acesso</button></div>
    <div class="grid2">
-    <div class="stat"><div class="l">Placar de hoje</div><div class="v" id="placarHoje">—</div></div>
+    <div class="stat"><div class="l">Placar (acertos × erros)</div><div class="v" id="placarHoje">—</div><div class="small mute" id="placarSub"></div></div>
     <div class="stat"><div class="l">Assertividade</div><div class="v" id="assert">—</div></div>
     <div class="stat"><div class="l">PNL acumulado</div><div class="v" id="pnl">—</div></div>
     <div class="stat"><div class="l">Sinais abertos</div><div class="v" id="abertos">—</div></div>
